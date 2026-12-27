@@ -1,0 +1,68 @@
+/* kuaitu token values (variable.less): panel #262626 / surface #2e2e2e /
+   line #3a3a3a / text #e8e8e8 / muted #9a9a9a / blue #2d8cf0.
+   Plain CSS in packages/core cannot read the less tokens, so the values
+   are copied here; keep them in sync with src/styles/variable.less. */
+.context {
+  display: inline-block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 200px;
+  font-family: inherit;
+  color: #e8e8e8;
+  background: #262626;
+  font-size: 12px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  padding: 4px 0;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  z-index: 999;
+}
+
+.context .item {
+  padding: 8px 12px;
+  cursor: default;
+  color: inherit;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.context .item:hover {
+  background: #3a3a3a;
+}
+
+.context .item:hover .hotkey {
+  color: #e8e8e8;
+}
+
+.context .disabled {
+  color: #9a9a9a;
+  opacity: 0.4;
+}
+
+.context .disabled:hover {
+  background: inherit;
+}
+
+.context .disabled:hover .hotkey {
+  color: #9a9a9a;
+}
+
+.context .separator {
+  margin: 4px 0;
+  height: 0;
+  padding: 0;
+  border-top: 1px solid #3a3a3a;
+}
+
+.hotkey {
+  color: #9a9a9a;
+  float: right;
+  margin-left: 16px;
+  font-variant-numeric: tabular-nums;
+}

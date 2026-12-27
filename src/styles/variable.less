@@ -1,0 +1,52 @@
+// kuaitu 设计令牌层（unslop 方向B，2026-12-23）
+// vite.config.ts css.preprocessorOptions.less.additionalData 已把本文件
+// 注入每一个 less 块，故这里只能放变量（放规则会被逐组件重复输出）。
+// 全域唯一语义色：选中蓝 / 数值黄 / 危险红各一份，禁止再发明近似值。
+
+// 九颜色令牌
+@kt-canvas: #1e1e1e; // 画布灰
+@kt-panel: #262626; // 面板底
+@kt-surface: #2e2e2e; // 面板面（行/卡/控件底）
+@kt-line: #3a3a3a; // 边线（兼 hover 底）
+@kt-text: #e8e8e8; // 主字
+@kt-muted: #9a9a9a; // 次字（on panel 对比度 5.38）
+@kt-blue: #2d8cf0; // 选中蓝（唯一）
+@kt-num: #ffd666; // 数值黄（唯一）
+@kt-danger: #e5534b; // 危险红（唯一）
+
+// 字体四档
+@kt-fs-head: 13px; // 面板头（配 600）
+@kt-fs-label: 12px; // 行标签 / 数值（tabular-nums）
+@kt-fs-aux: 11px; // 辅助
+@kt-fs-title: 14px; // 图层行等强调行
+@kt-fw-head: 600;
+
+// 间距刻度 4/8/12/16
+@kt-s1: 4px;
+@kt-s2: 8px;
+@kt-s3: 12px;
+@kt-s4: 16px;
+
+// 圆角：面板8 / 按钮6 / 小控件4 / 徽章999
+@kt-r-panel: 8px;
+@kt-r-btn: 6px;
+@kt-r-ctl: 4px;
+@kt-r-badge: 999px;
+
+// 状态：hover 用边线色作底（≠ selected），selected 蓝边/蓝底，
+// active 下压，disabled 40% 透明，focus-visible 蓝环。
+@kt-hover-bg: @kt-line;
+@kt-selected-bg: @kt-surface;
+@kt-disabled-opacity: 0.4;
+@kt-focus-ring: 0 0 0 2px fade(@kt-blue, 45%);
+@kt-transition: 120ms ease;
+
+// 布局骨架
+@kt-top-h: 45px;
+@kt-nav-w: 65px;
+@kt-panel-w: 295px;
+@kt-right-w: 320px;
+@kt-panel-head-h: 52px; // 面板头统一高：切换面板首行不跳
+// 网格纪律（遍6）：卡宽一律 minmax(0,1fr) 流式列 + gap 8 + 外边距 12，
+// 禁止再写 60/90/134/140 固定卡宽（面板 295-24=271 内容宽下必溢出）
+@kt-grid-gap: @kt-s2;

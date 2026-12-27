@@ -1,0 +1,408 @@
+@import '~view-ui-plus/src/styles/index.less';
+@import './resetViewUi.less';
+// view-ui iconfont (404问题 https://github.com/view-design/ViewUIPlus/issues/212)
+@ionicons-font-path: '~view-ui-plus/src/styles/common/iconfont/fonts';
+
+// ---- unslop 方向B：全局深色语言（令牌见 variable.less）----
+// padding 只用六种模式：0 / 4·8 / 8 / 8·12 / 12 / 0·12（@kt-s1..s3）
+body {
+  background: @kt-canvas;
+  color: @kt-text;
+  font-size: @kt-fs-label;
+  letter-spacing: 0;
+}
+
+// 面板头统一：标题+搜索同高同 padding，切换面板首行不跳
+.kt-panel-head {
+  height: @kt-panel-head-h;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: @kt-s2;
+  padding: 0 @kt-s3;
+  font-size: @kt-fs-head;
+  font-weight: @kt-fw-head;
+  color: @kt-text;
+  border-bottom: 1px solid @kt-line;
+  .input {
+    flex: 1;
+    min-width: 0;
+  }
+  .select {
+    width: 100px;
+    flex: none;
+  }
+}
+
+// 左对齐 Divider 即面板头（图层/元素/尺寸/背景色）
+.ivu-divider-horizontal.ivu-divider-with-text-left {
+  height: @kt-panel-head-h;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 @kt-s3;
+  font-size: @kt-fs-head;
+  font-weight: @kt-fw-head;
+  color: @kt-text;
+  &::before,
+  &::after {
+    border-top-color: @kt-line;
+  }
+  .ivu-divider-inner-text {
+    padding: 0;
+  }
+}
+.ivu-divider-horizontal.ivu-divider-with-text-center {
+  color: @kt-muted;
+  &::before,
+  &::after {
+    border-top-color: @kt-line;
+  }
+}
+
+// 左导航 Menu：hover 底色 ≠ selected（蓝左条+面色底+主字）
+.ivu-menu-light {
+  background: @kt-panel;
+  color: @kt-muted;
+}
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item {
+  color: @kt-muted;
+  transition: background @kt-transition, color @kt-transition;
+  &:hover {
+    background: @kt-hover-bg;
+    color: @kt-text;
+  }
+}
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu) {
+  background: @kt-selected-bg;
+  color: @kt-text;
+  box-shadow: inset 3px 0 0 @kt-blue;
+  &::after {
+    background: @kt-blue;
+  }
+}
+
+// Tabs（我的素材）头与面板头同高
+.ivu-tabs-bar {
+  height: @kt-panel-head-h;
+  box-sizing: border-box;
+  margin: 0;
+  border-bottom-color: @kt-line;
+}
+.ivu-tabs-nav .ivu-tabs-tab {
+  padding: @kt-s2 @kt-s3;
+  color: @kt-muted;
+  &:hover {
+    color: @kt-text;
+  }
+}
+.ivu-tabs-nav .ivu-tabs-tab-active {
+  color: @kt-blue;
+}
+.ivu-tabs-ink-bar {
+  background: @kt-blue;
+}
+
+// 输入/选择：深色控件
+.ivu-input,
+.ivu-select-selection,
+.ivu-input-number {
+  background: @kt-surface;
+  border-color: @kt-line;
+  color: @kt-text;
+  border-radius: @kt-r-btn;
+  &:hover {
+    border-color: @kt-muted;
+  }
+}
+.ivu-input:focus,
+.ivu-select-visible .ivu-select-selection {
+  border-color: @kt-blue;
+  box-shadow: @kt-focus-ring;
+}
+.ivu-input::placeholder {
+  color: @kt-muted;
+}
+.ivu-select-arrow,
+.ivu-modal-close {
+  color: @kt-muted;
+}
+.ivu-input[disabled],
+.ivu-select-disabled .ivu-select-selection {
+  background: @kt-panel;
+  color: @kt-muted;
+  opacity: @kt-disabled-opacity;
+}
+.ivu-select-dropdown,
+.ivu-dropdown-menu {
+  background: @kt-surface;
+  border: 1px solid @kt-line;
+  border-radius: @kt-r-panel;
+}
+.ivu-select-item,
+.ivu-dropdown-item {
+  color: @kt-text;
+  &:hover {
+    background: @kt-hover-bg;
+  }
+}
+.ivu-select-item-selected {
+  color: @kt-blue;
+  background: @kt-panel;
+}
+
+// 按钮：默认面色，hover 边线底，primary 唯一蓝，error 唯一危险红
+.ivu-btn {
+  background: @kt-surface;
+  border-color: @kt-line;
+  color: @kt-text;
+  border-radius: @kt-r-btn;
+  transition: background @kt-transition, color @kt-transition;
+  &:hover {
+    background: @kt-hover-bg;
+    border-color: @kt-line;
+    color: @kt-text;
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: @kt-disabled-opacity;
+  }
+}
+.ivu-btn-text {
+  background: transparent;
+  border-color: transparent;
+  color: @kt-text;
+  &:hover {
+    background: @kt-hover-bg;
+    color: @kt-text;
+  }
+}
+.ivu-btn-primary {
+  background: @kt-blue;
+  border-color: @kt-blue;
+  color: @kt-text;
+  &:hover {
+    background: @kt-blue;
+    border-color: @kt-blue;
+    color: @kt-text;
+  }
+}
+.ivu-btn-error,
+.ivu-btn-error.ivu-btn-ghost {
+  background: @kt-danger;
+  border-color: @kt-danger;
+  color: @kt-canvas;
+  &:hover {
+    background: @kt-danger;
+    border-color: @kt-danger;
+    color: @kt-canvas;
+  }
+}
+button:focus-visible,
+.ivu-btn:focus-visible {
+  outline: none;
+  box-shadow: @kt-focus-ring;
+}
+
+// 字体四档落地（遍5）：面板头 13/600、行 12、辅助 11、数值 12 tabular
+.ivu-btn,
+.ivu-input,
+.ivu-select,
+.ivu-select-item,
+.ivu-dropdown-item,
+.ivu-form-item-label,
+.ivu-tabs-nav .ivu-tabs-tab {
+  font-size: @kt-fs-label;
+  letter-spacing: 0;
+}
+.ivu-breadcrumb,
+.ivu-tooltip-inner {
+  font-size: @kt-fs-aux;
+  letter-spacing: 0;
+}
+.ivu-input-number-input {
+  font-size: @kt-fs-label;
+  font-variant-numeric: tabular-nums;
+}
+
+// 弹窗/面包屑/表单标签跟随深色
+.ivu-modal-content {
+  background: @kt-panel;
+  color: @kt-text;
+  border-radius: @kt-r-panel;
+  font-size: @kt-fs-label;
+}
+.ivu-modal-header-inner {
+  font-size: @kt-fs-head;
+  font-weight: @kt-fw-head;
+}
+.ivu-modal-header,
+.ivu-modal-footer {
+  border-color: @kt-line;
+}
+.ivu-modal-header-inner,
+.ivu-form-item-label {
+  color: @kt-text;
+}
+.ivu-breadcrumb,
+.ivu-breadcrumb-item-link {
+  color: @kt-muted;
+}
+.ivu-breadcrumb-item-link:hover {
+  color: @kt-blue;
+}
+
+a {
+  color: @kt-text;
+  &:hover {
+    color: @kt-blue;
+  }
+}
+.ivu-input-number-input,
+.ivu-input-number-disabled .ivu-input-number-input {
+  background: @kt-surface;
+  color: @kt-muted;
+}
+
+// 滚动条统一细深色（图层双滚动条视觉合并）
+::-webkit-scrollbar {
+  width: @kt-s2;
+  height: @kt-s2;
+}
+::-webkit-scrollbar-thumb {
+  background: @kt-line;
+  border-radius: @kt-r-badge;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+div.attr-item-box {
+  h3 {
+    padding: 0;
+    margin-bottom: @kt-s2;
+  }
+  .ivu-tooltip {
+    flex: 1;
+  }
+  .ivu-tooltip-rel {
+    width: 100%;
+  }
+  .bg-item {
+    width: 100%;
+    padding: @kt-s1 @kt-s2;
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    border-radius: @kt-r-btn;
+    background: @kt-surface;
+  }
+}
+
+// ---- unslop 遍7-9：状态全域一致 + 120ms 动效 + 弹层深色 ----
+// hover 提亮（边线底）/ selected 唯一蓝 / active 下压 / disabled 40% /
+// focus-visible 蓝环；动效一律 @kt-transition，拖拽中的元素不挂 transition
+// （quickBar 位置、scrub 数值、滑杆都不 transition 位置/数值）。
+button,
+input,
+select,
+textarea,
+a,
+.ivu-tabs-nav .ivu-tabs-tab,
+.ivu-select-item,
+.ivu-dropdown-item {
+  transition: background @kt-transition, color @kt-transition, border-color @kt-transition,
+    opacity @kt-transition;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+.ivu-btn-disabled,
+.ivu-select-disabled,
+.ivu-input-number-disabled {
+  opacity: @kt-disabled-opacity;
+  cursor: not-allowed;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  border-color: @kt-blue;
+  box-shadow: @kt-focus-ring;
+}
+input[type='range'],
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: @kt-blue;
+}
+input[type='range']:focus-visible {
+  box-shadow: @kt-focus-ring;
+  border-radius: @kt-r-badge;
+}
+// 原生取色与 color-picker 弹层视觉统一：深色面 + 令牌边线/圆角
+input[type='color'] {
+  background: @kt-surface;
+  border: 1px solid @kt-line;
+  border-radius: @kt-r-ctl;
+  padding: 0;
+  cursor: pointer;
+  &:hover {
+    border-color: @kt-muted;
+  }
+}
+.ivu-poptip-inner,
+.ivu-color-picker-picker {
+  background: @kt-panel;
+  color: @kt-text;
+  border: 1px solid @kt-line;
+  border-radius: @kt-r-panel;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+.ivu-poptip-popper[x-placement^='bottom'] .ivu-poptip-arrow {
+  border-bottom-color: @kt-line;
+  &::after {
+    border-bottom-color: @kt-panel;
+  }
+}
+.ivu-poptip-popper[x-placement^='top'] .ivu-poptip-arrow {
+  border-top-color: @kt-line;
+  &::after {
+    border-top-color: @kt-panel;
+  }
+}
+.ivu-color-picker-confirm .ivu-input {
+  background: @kt-surface;
+  color: @kt-text;
+  border-color: @kt-line;
+}
+// 面板切换/折叠淡入（120ms）；只动 opacity/transform，不参与拖拽
+@keyframes kt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.kt-fade-in {
+  animation: kt-fade-in @kt-transition;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
